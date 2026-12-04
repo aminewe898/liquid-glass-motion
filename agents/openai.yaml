@@ -1,0 +1,4 @@
+interface:
+  display_name: "Liquid Glass Motion"
+  short_description: "Build refractive glass artwork and seamless loops"
+  default_prompt: "Use $liquid-glass-motion to design, implement, and verify refractive glass artwork or animation."

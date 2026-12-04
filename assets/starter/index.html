@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Liquid Glass Motion</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #e4e3df; color: #242521; font: 14px system-ui, sans-serif }
+    main { width: min(94vw, 81vh, 1080px); margin: 18px auto }
+    main.wide { width: min(94vw, 155vh, 1200px) }
+    nav { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-bottom: .75rem }
+    figure { margin: 0 }
+    canvas { display: block; width: 100%; height: auto }
+    body.proof main { width: 100%; max-width: none; margin: 0 }
+    body.proof nav { display: none }
+  </style>
+</head>
+<body>
+  <main>
+    <nav aria-label="Artwork preview">
+      <label>Format <select id="format"><option value="square">Square</option><option value="wide">Wide</option></select></label>
+      <label>Scene <select id="scene"><option value="artwork">Artwork</option><option value="room">Room only</option><option value="white">White</option></select></label>
+      <label><input id="glass" type="checkbox" checked> Glass</label>
+      <button id="play" type="button" aria-pressed="false">Play</button>
+    </nav>
+    <figure><canvas id="art" role="img"></canvas></figure>
+  </main>
+  <script src="room.js"></script>
+  <script src="glass.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>
