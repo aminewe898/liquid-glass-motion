@@ -3,16 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#08211d">
-  <title>Liquid Glass UI</title>
+  <meta name="theme-color" content="#161537">
+  <title>Prism Glass UI</title>
   <link rel="stylesheet" href="glass-ui.css">
   <link rel="stylesheet" href="gallery.css">
   <script defer src="glass-ui.js"></script>
+  <script defer src="prism.js"></script>
   <script defer src="gallery.js"></script>
 </head>
 <body class="lg-ui">
   <header class="site-header">
-    <a class="wordmark" href="#top"><span aria-hidden="true">◈</span> Liquid Glass UI</a>
+    <a class="wordmark" href="#top"><span aria-hidden="true">◈</span> Prism Glass UI</a>
     <nav class="lg-surface lg-toolbar" aria-label="Gallery">
       <a class="lg-button" data-variant="ghost" href="#actions">Actions</a>
       <a class="lg-button" data-variant="ghost" href="#navigation">Navigation</a>
@@ -22,14 +23,21 @@
   <main id="top">
     <section class="hero" aria-labelledby="title">
       <div>
-        <h1 id="title">Liquid glass.<br>Real controls.</h1>
-        <p>Buttons, menus, forms, and overlays with a shared optical finish.</p>
+        <h1 id="title">Prism<br>glass.</h1>
+        <p>Clear, refractive controls for the web.</p>
         <div class="lg-row">
           <a class="lg-button" data-variant="accent" href="#actions">Explore components <span aria-hidden="true">↓</span></a>
           <button type="button" class="lg-button" data-lg-dialog="example-dialog">Try a dialog</button>
         </div>
       </div>
-      <div class="optics" aria-hidden="true"><div class="optic optic-a"></div><div class="optic optic-b"></div><div class="optic optic-c"></div></div>
+      <div class="optics" aria-label="Interactive refraction sample">
+        <button type="button" class="lg-button prism-sample" data-lg-dialog="example-dialog" aria-label="Open prism material">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 4 44 38 24 31 4 38 24 4Z M24 4v27" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" class="lg-button prism-sample" aria-label="Test notification" data-toast="Prism sample activated.">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 3 19 13 29 16 19 19 16 29 13 19 3 16 13 13 16 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
     </section>
     <div class="examples">
       <section id="actions" class="lg-surface lg-card">
@@ -55,7 +63,7 @@
           </div>
         </details>
         <div class="lg-surface lg-tablist" role="tablist" aria-label="Glass finish">
-          <button class="lg-button" type="button" role="tab" id="clear-tab" aria-controls="clear-pane" aria-selected="true">Clear</button>
+          <button class="lg-button" type="button" role="tab" id="clear-tab" aria-controls="clear-pane" aria-selected="true">Prism</button>
           <button class="lg-button" type="button" role="tab" id="satin-tab" aria-controls="satin-pane" aria-selected="false" tabindex="-1">Satin</button>
         </div>
         <div class="lg-tabpanel" id="clear-pane" role="tabpanel" aria-labelledby="clear-tab" tabindex="0">Bright rims with gentler diffusion.</div>
@@ -68,7 +76,7 @@
           <label class="lg-field">Finish
             <select class="lg-input" name="finish"><option>Clear</option><option>Satin</option><option>Amber</option></select>
           </label>
-          <label class="lg-field">Diffusion <input class="lg-range" name="diffusion" type="range" min="0" max="30" value="16"></label>
+          <label class="lg-field">Diffusion <input class="lg-range" name="diffusion" type="range" min="0" max="5" step=".1" value=".5"></label>
           <label class="lg-check lg-switch"><input name="highlights" type="checkbox" role="switch" checked> Rim highlights</label>
           <label class="lg-check"><input name="remember" type="checkbox"> Remember this view</label>
           <button class="lg-button" data-variant="accent" type="submit">Save settings</button>

@@ -3,9 +3,10 @@ body {
   min-height: 100vh;
   margin: 0;
   background:
-    radial-gradient(ellipse at 86% 20%, #216f5e 0%, transparent 36%),
-    radial-gradient(ellipse at 22% 64%, #1a594e 0%, transparent 46%),
-    linear-gradient(145deg, #102720, #081c1b 65%, #102e2a);
+    linear-gradient(144deg, transparent 37%, #9ba6ff80 37.2%, #485197d0 37.65%, #172857 39%, #21134d80 55%, transparent 62%),
+    radial-gradient(ellipse at 86% 20%, #5e5097 0%, transparent 41%),
+    radial-gradient(ellipse at 20% 65%, #273660 0%, transparent 46%),
+    linear-gradient(145deg, #1a1740, #141632 65%, #2d2452);
   font: 16px/1.5 system-ui, sans-serif;
 }
 .site-header, main { width: min(1120px, calc(100% - 44px)); margin-inline: auto }
@@ -13,23 +14,37 @@ body {
 .wordmark { color:inherit; font-weight:680; text-decoration:none }
 .wordmark span { margin-right:.45rem; color:var(--lg-accent) }
 .lg-toolbar { --lg-radius:999px }
-.hero { position:relative; isolation:isolate; display:grid; grid-template-columns: 1.1fr .9fr; align-items:center; min-height: 410px; padding-block: 4.2rem }
+.hero { position:relative; isolation:isolate; display:grid; grid-template-columns: 1.1fr .9fr; align-items:center; min-height: 410px; gap:1.4rem; padding-block: 3.5rem }
 h1,h2,p { margin: 0 }
 h1 { font-size:clamp(2.75rem, 8.6vw, 7rem); line-height:.92; letter-spacing:-.085em; font-weight:760 }
 h2 { font-size:1.26rem; letter-spacing:-.037em; margin-bottom:.95rem }
-.hero p { max-width:32ch; color:#c6e7dc; margin:1.2rem 0 1.45rem }
-.optics { position:relative; height:100%; min-height:250px; pointer-events:none; z-index:-1 }
-.optic {
-  position:absolute;
-  border:1px solid rgb(221 255 245 / .59);
-  background: linear-gradient(149deg, rgb(250 255 254 / .66), transparent 25%, rgb(167 248 219 / .18) 57%, rgb(120 255 224 / .43)),
-    radial-gradient(ellipse at 27% 74%, #2f9e85, transparent 62%);
-  box-shadow: inset 12px -18px 39px rgb(3 47 39 / .42), inset -8px 7px 23px rgb(241 255 250 / .48),
-    0 24px 50px #06211c68;
+.hero p { max-width:32ch; color:#eeeafa; margin:1.2rem 0 1.45rem }
+.optics {
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(.65rem, 3vw, 2rem);
+  min-height:285px;
+  padding:1.6rem;
+  border:1px solid #e3e7ff45;
+  border-radius:28px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 25px, #dce5ff21 25px 26px),
+    linear-gradient(151deg, #a4aaff30 27%, #d7edff 27.1% 27.48%, #657ed9 27.6%, #202c6a 49%, #5260ad 64%, #ecd5ff 64.23% 64.5%, #4f3c81 64.6%, #21194d 83%);
 }
-.optic-a { width:85%; height:78%; inset:4% 1% auto auto; border-radius: 68% 32% 64% 36% / 65% 54% 46% 35%; transform:rotate(-17deg) }
-.optic-b { width:45%; height:46%; inset:55% 0 auto auto; border-radius: 48% 52% 32% 68% / 67% 34% 66% 33%; transform:rotate(22deg) }
-.optic-c { width:27%; height:28%; inset:4% auto auto 2%; border-radius: 74% 26% 57% 43% / 56% 55% 45% 44%; transform:rotate(28deg) }
+.prism-sample.lg-button {
+  --lg-clear: rgb(213 224 255 / .04);
+  --lg-radius: 999px;
+  --lg-shadow: #10194065;
+  width:clamp(100px, 13vw, 174px);
+  aspect-ratio:1;
+  padding:0;
+  box-shadow:inset 0 1px 1px #fff9, inset 0 -4px 12px #a2bdfb55, 0 14px 22px var(--lg-shadow);
+}
+.prism-sample.lg-button:last-child { width:clamp(68px, 8.5vw, 112px); translate:0 36px }
+.prism-sample svg { filter: drop-shadow(0 1px 3px #160e44a8) }
+.examples .lg-card { --lg-clear: rgb(18 21 55 / .32) }
 .examples { display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; padding-bottom: 3rem }
 .examples section { scroll-margin-block: 1rem }
 .examples section:focus-within { z-index:2 }
@@ -41,7 +56,7 @@ h2 { font-size:1.26rem; letter-spacing:-.037em; margin-bottom:.95rem }
 @media (max-width: 680px) {
   .site-header, main { width:min(100% - 28px, 1120px) }
   .hero { display:block; min-height:auto; padding-block:3.6rem 3rem }
-  .optics { position:absolute; inset:12% 27px 10% 47%; min-height:0; opacity:.5 }
+  .optics { min-height:190px; margin-top:1.6rem }
   .examples { grid-template-columns: 1fr }
   .lg-toolbar .lg-button { font-size:.86rem }
 }

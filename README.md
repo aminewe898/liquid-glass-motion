@@ -10,6 +10,6 @@ Clone this repository into your agent's skills directory as a folder named liqui
 
 Open [assets/starter/index.html](assets/starter/index.html) in a browser. Use the format and scene controls to inspect the artwork, and select Play to start the loop. See [Motion and delivery](references/motion.md) for export instructions.
 
-## Website component kit
+## Prism Glass UI kit
 
-Open [the interactive UI gallery](assets/web-ui/index.html) locally to try the reusable buttons, navigation, dropdowns, tabs, dialogs, tooltips, forms, and toasts. Copy the core CSS and JavaScript into your site and adapt the scoped theme tokens. See [Website components](references/web-ui.md) for the markup and behavior guide.
+Open [the interactive UI gallery](assets/web-ui/index.html) locally to try the reusable buttons, navigation, dropdowns, tabs, dialogs, tooltips, forms, and toasts. Copy the core CSS and JavaScript into your site. The optional prism renderer adds bevel refraction and subtle channel separation in Chromium. See [Website components](references/web-ui.md) for the markup and behavior guide.

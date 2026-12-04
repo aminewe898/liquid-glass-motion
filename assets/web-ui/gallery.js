@@ -1,10 +1,14 @@
 const ui = mountGlassUI();
+for (const lens of document.querySelectorAll('.lg-button:not([data-variant="ghost"]), .lg-menu, .lg-dialog')) {
+  lens.setAttribute('data-lg-prism', '');
+}
+mountPrism();
 const form = document.querySelector('#example-form');
 const controls = form.elements;
 function updateMaterial() {
   document.body.style.setProperty('--lg-blur', controls.diffusion.value + 'px');
   document.body.style.setProperty('--lg-highlight', controls.highlights.checked ? '' : 'transparent');
-  const accents = { Clear: '#bbf7df', Satin: '#d8e6e2', Amber: '#ffd795' };
+  const accents = { Clear: '#eee8ff', Satin: '#e5e9f4', Amber: '#ffd795' };
   document.body.style.setProperty('--lg-accent', accents[controls.finish.value]);
 }
 try {

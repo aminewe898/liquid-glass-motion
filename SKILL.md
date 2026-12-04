@@ -5,7 +5,7 @@ description: Build or refine clear refractive glass sculptures and oil-like moti
 
 # Liquid Glass Motion
 
-For website controls, start with the [component kit](references/web-ui.md). Preserve accessible DOM interactions and adapt the glass tokens to the host project. Use the artwork workflow below when the brief calls for spatial refraction or a moving glass sculpture.
+For website controls, start with the [component kit](references/web-ui.md). Preserve accessible DOM interactions and adapt the glass tokens to the host project. Use the prism renderer for a clear center and geometry-dependent bevel displacement when the brief calls for clear reflective controls. Use the artwork workflow below when the brief calls for spatial refraction or a moving glass sculpture.
 
 Separate the scene and typography to refract from the foreground controls, branding, and information. Follow the user's references for shape, material, and movement independently. An opaque reference can guide the silhouette of a transparent object. Preserve an existing composition, stack, and motion path when the request only changes one of them.
 
