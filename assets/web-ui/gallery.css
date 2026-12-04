@@ -1,0 +1,48 @@
+html { min-width: 280px; scroll-behavior: smooth }
+body {
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 86% 20%, #216f5e 0%, transparent 36%),
+    radial-gradient(ellipse at 22% 64%, #1a594e 0%, transparent 46%),
+    linear-gradient(145deg, #102720, #081c1b 65%, #102e2a);
+  font: 16px/1.5 system-ui, sans-serif;
+}
+.site-header, main { width: min(1120px, calc(100% - 44px)); margin-inline: auto }
+.site-header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap: .75rem; padding: 1.15rem 0 }
+.wordmark { color:inherit; font-weight:680; text-decoration:none }
+.wordmark span { margin-right:.45rem; color:var(--lg-accent) }
+.lg-toolbar { --lg-radius:999px }
+.hero { position:relative; isolation:isolate; display:grid; grid-template-columns: 1.1fr .9fr; align-items:center; min-height: 410px; padding-block: 4.2rem }
+h1,h2,p { margin: 0 }
+h1 { font-size:clamp(2.75rem, 8.6vw, 7rem); line-height:.92; letter-spacing:-.085em; font-weight:760 }
+h2 { font-size:1.26rem; letter-spacing:-.037em; margin-bottom:.95rem }
+.hero p { max-width:32ch; color:#c6e7dc; margin:1.2rem 0 1.45rem }
+.optics { position:relative; height:100%; min-height:250px; pointer-events:none; z-index:-1 }
+.optic {
+  position:absolute;
+  border:1px solid rgb(221 255 245 / .59);
+  background: linear-gradient(149deg, rgb(250 255 254 / .66), transparent 25%, rgb(167 248 219 / .18) 57%, rgb(120 255 224 / .43)),
+    radial-gradient(ellipse at 27% 74%, #2f9e85, transparent 62%);
+  box-shadow: inset 12px -18px 39px rgb(3 47 39 / .42), inset -8px 7px 23px rgb(241 255 250 / .48),
+    0 24px 50px #06211c68;
+}
+.optic-a { width:85%; height:78%; inset:4% 1% auto auto; border-radius: 68% 32% 64% 36% / 65% 54% 46% 35%; transform:rotate(-17deg) }
+.optic-b { width:45%; height:46%; inset:55% 0 auto auto; border-radius: 48% 52% 32% 68% / 67% 34% 66% 33%; transform:rotate(22deg) }
+.optic-c { width:27%; height:28%; inset:4% auto auto 2%; border-radius: 74% 26% 57% 43% / 56% 55% 45% 44%; transform:rotate(28deg) }
+.examples { display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; padding-bottom: 3rem }
+.examples section { scroll-margin-block: 1rem }
+.examples section:focus-within { z-index:2 }
+.lg-disclosure + .lg-tablist { margin-top:1rem }
+#example-form { display:grid; gap:.68rem }
+#example-form > button { justify-self:start }
+#disclosures > .lg-row { margin-top:1rem }
+.lg-dialog p { margin-bottom:1.1rem }
+@media (max-width: 680px) {
+  .site-header, main { width:min(100% - 28px, 1120px) }
+  .hero { display:block; min-height:auto; padding-block:3.6rem 3rem }
+  .optics { position:absolute; inset:12% 27px 10% 47%; min-height:0; opacity:.5 }
+  .examples { grid-template-columns: 1fr }
+  .lg-toolbar .lg-button { font-size:.86rem }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto } }

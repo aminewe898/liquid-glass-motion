@@ -1,9 +1,11 @@
 ---
 name: liquid-glass-motion
-description: Build or refine clear refractive glass sculptures and oil-like motion for web artwork, posters, and animated loops. Use when glass should bend underlying type, imagery, or scenery through its actual silhouette.
+description: Build or refine clear refractive glass sculptures and oil-like motion for web artwork, posters, and animated loops. Also build reusable liquid-glass website controls such as buttons, menus, tabs, dialogs, and forms. Use when the brief calls for optical glass artwork or a glass UI material.
 ---
 
 # Liquid Glass Motion
+
+For website controls, start with the [component kit](references/web-ui.md). Preserve accessible DOM interactions and adapt the glass tokens to the host project. Use the artwork workflow below when the brief calls for spatial refraction or a moving glass sculpture.
 
 Separate the scene and typography to refract from the foreground controls, branding, and information. Follow the user's references for shape, material, and movement independently. An opaque reference can guide the silhouette of a transparent object. Preserve an existing composition, stack, and motion path when the request only changes one of them.
 

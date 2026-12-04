@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08211d">
+  <title>Liquid Glass UI</title>
+  <link rel="stylesheet" href="glass-ui.css">
+  <link rel="stylesheet" href="gallery.css">
+  <script defer src="glass-ui.js"></script>
+  <script defer src="gallery.js"></script>
+</head>
+<body class="lg-ui">
+  <header class="site-header">
+    <a class="wordmark" href="#top"><span aria-hidden="true">◈</span> Liquid Glass UI</a>
+    <nav class="lg-surface lg-toolbar" aria-label="Gallery">
+      <a class="lg-button" data-variant="ghost" href="#actions">Actions</a>
+      <a class="lg-button" data-variant="ghost" href="#navigation">Navigation</a>
+      <a class="lg-button" data-variant="ghost" href="#forms">Forms</a>
+    </nav>
+  </header>
+  <main id="top">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <h1 id="title">Liquid glass.<br>Real controls.</h1>
+        <p>Buttons, menus, forms, and overlays with a shared optical finish.</p>
+        <div class="lg-row">
+          <a class="lg-button" data-variant="accent" href="#actions">Explore components <span aria-hidden="true">↓</span></a>
+          <button type="button" class="lg-button" data-lg-dialog="example-dialog">Try a dialog</button>
+        </div>
+      </div>
+      <div class="optics" aria-hidden="true"><div class="optic optic-a"></div><div class="optic optic-b"></div><div class="optic optic-c"></div></div>
+    </section>
+    <div class="examples">
+      <section id="actions" class="lg-surface lg-card">
+        <h2>Actions</h2>
+        <div class="lg-row">
+          <button class="lg-button" data-variant="accent" type="button" data-toast="Primary action triggered.">Primary</button>
+          <button class="lg-button" type="button" data-toast="Secondary action triggered.">Secondary</button>
+          <button class="lg-button" data-variant="ghost" type="button" disabled>Disabled</button>
+          <span class="lg-tooltip">
+            <button type="button" class="lg-button" data-icon aria-label="About this material" aria-describedby="hint" data-lg-dialog="example-dialog">?</button>
+            <span class="lg-surface" id="hint" role="tooltip">Opens a material preview.</span>
+          </span>
+        </div>
+      </section>
+      <section id="navigation" class="lg-surface lg-card">
+        <h2>Navigation</h2>
+        <details class="lg-disclosure">
+          <summary class="lg-button">Quick actions <span aria-hidden="true">⌄</span></summary>
+          <div class="lg-surface lg-menu">
+            <button type="button" data-toast="View saved.">Save view</button>
+            <button type="button" data-lg-dialog="example-dialog">Open preview</button>
+            <a href="#forms">Go to forms</a>
+          </div>
+        </details>
+        <div class="lg-surface lg-tablist" role="tablist" aria-label="Glass finish">
+          <button class="lg-button" type="button" role="tab" id="clear-tab" aria-controls="clear-pane" aria-selected="true">Clear</button>
+          <button class="lg-button" type="button" role="tab" id="satin-tab" aria-controls="satin-pane" aria-selected="false" tabindex="-1">Satin</button>
+        </div>
+        <div class="lg-tabpanel" id="clear-pane" role="tabpanel" aria-labelledby="clear-tab" tabindex="0">Bright rims with gentler diffusion.</div>
+        <div class="lg-tabpanel" id="satin-pane" role="tabpanel" aria-labelledby="satin-tab" tabindex="0" hidden>Subdued highlights and softer contrast.</div>
+      </section>
+      <section id="forms" class="lg-surface lg-card">
+        <h2>Forms</h2>
+        <form id="example-form">
+          <label class="lg-field">Project name <input class="lg-input" name="project" placeholder="Studio site" required></label>
+          <label class="lg-field">Finish
+            <select class="lg-input" name="finish"><option>Clear</option><option>Satin</option><option>Amber</option></select>
+          </label>
+          <label class="lg-field">Diffusion <input class="lg-range" name="diffusion" type="range" min="0" max="30" value="16"></label>
+          <label class="lg-check lg-switch"><input name="highlights" type="checkbox" role="switch" checked> Rim highlights</label>
+          <label class="lg-check"><input name="remember" type="checkbox"> Remember this view</label>
+          <button class="lg-button" data-variant="accent" type="submit">Save settings</button>
+        </form>
+      </section>
+      <section id="disclosures" class="lg-surface lg-card">
+        <h2>Disclosures & feedback</h2>
+        <details class="lg-accordion"><summary>Material controls</summary><p>Adjust diffusion or rim highlights in the form to change the preview.</p></details>
+        <details class="lg-accordion"><summary>Keyboard controls</summary><p>Tab between controls. Use the arrow keys inside the tab list and Escape to close an open menu or dialog.</p></details>
+        <div class="lg-row">
+          <button type="button" class="lg-button" data-lg-dialog="example-dialog">Open dialog</button>
+          <button type="button" class="lg-button" data-toast="Settings saved.">Show toast</button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <dialog class="lg-surface lg-dialog" id="example-dialog" aria-labelledby="dialog-title">
+    <h2 id="dialog-title">Material preview</h2>
+    <p>Tabs and controls stay readable over a shared glass surface.</p>
+    <form method="dialog" class="lg-row"><button type="submit" class="lg-button" data-variant="accent" autofocus>Done</button></form>
+  </dialog>
+  <div class="lg-toast"><div class="lg-surface" role="status" aria-atomic="true"></div></div>
+</body>
+</html>

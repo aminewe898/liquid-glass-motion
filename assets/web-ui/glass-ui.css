@@ -1,0 +1,187 @@
+/* Scope the kit with .lg-ui. Override tokens on that element or per component. */
+.lg-ui {
+  --lg-ink: #f0fff9;
+  --lg-muted: #a7c7bc;
+  --lg-accent: #bbf7df;
+  --lg-accent-ink: #09241a;
+  --lg-panel: #102924;
+  --lg-translucent: rgb(17 43 36 / .73);
+  --lg-stroke: rgb(223 255 245 / .25);
+  --lg-highlight: rgb(236 255 248 / .34);
+  --lg-rim: rgb(255 255 255 / .08);
+  --lg-shadow: rgb(0 11 8 / .31);
+  --lg-radius: 22px;
+  --lg-blur: 16px;
+  --lg-focus: #abffdd;
+  color: var(--lg-ink);
+  color-scheme: dark;
+}
+.lg-ui :where(*, *::before, *::after) { box-sizing: border-box }
+.lg-ui [hidden] { display: none !important }
+.lg-surface,
+.lg-button {
+  color: var(--lg-ink);
+  border: 1px solid var(--lg-stroke);
+  border-radius: var(--lg-radius);
+  background: linear-gradient(154deg, var(--lg-rim), transparent 49%), var(--lg-panel);
+  box-shadow: inset 0 1px 0 var(--lg-highlight), 0 12px 30px var(--lg-shadow);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .lg-surface, .lg-button {
+    background: linear-gradient(154deg, var(--lg-rim), transparent 49%), var(--lg-translucent);
+    -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(1.24);
+    backdrop-filter: blur(var(--lg-blur)) saturate(1.24);
+  }
+  /* Use on exposed surfaces. Nested backdrops offer little visual benefit. */
+  .lg-surface .lg-button { -webkit-backdrop-filter: none; backdrop-filter: none }
+}
+.lg-button {
+  --lg-radius: 999px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55em;
+  padding: .6em 1.05em;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 650;
+  text-decoration: none;
+  transition: background-color 160ms ease, box-shadow 160ms ease, translate 160ms ease;
+}
+.lg-button[data-variant="accent"] {
+  background: linear-gradient(160deg, #edfff7, var(--lg-accent));
+  color: var(--lg-accent-ink);
+}
+.lg-button[data-variant="ghost"] { background: transparent; box-shadow: none }
+.lg-button[data-icon] { width: 44px; padding: 0 }
+.lg-button:enabled:hover, a.lg-button:hover, .lg-button[aria-expanded="true"] {
+  box-shadow: inset 0 1px 0 var(--lg-highlight), 0 0 0 1px var(--lg-highlight), 0 12px 26px var(--lg-shadow);
+}
+.lg-button:enabled:active, a.lg-button:active { translate: 0 1px }
+.lg-button:disabled { opacity: .46; cursor: default }
+.lg-ui :focus-visible { outline: 2px solid var(--lg-focus); outline-offset: 3px }
+.lg-toolbar, .lg-row { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem }
+.lg-toolbar { padding: .4rem; width: fit-content }
+.lg-card { padding: clamp(1rem, 3vw, 1.65rem) }
+.lg-disclosure { position: relative; display: inline-block }
+.lg-disclosure > summary { list-style: none }
+.lg-disclosure > summary::-webkit-details-marker { display: none }
+.lg-menu {
+  position: absolute;
+  z-index: 3;
+  inset-block-start: calc(100% + .55rem);
+  inset-inline-start: 0;
+  display: grid;
+  min-width: max(100%, 10rem);
+  padding: .35rem;
+  --lg-radius: 15px;
+}
+.lg-menu > :is(button, a) {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 10px;
+  padding: .72em .85em;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+}
+.lg-menu > :is(button, a):hover { background: var(--lg-rim) }
+.lg-tablist { display:flex; flex-wrap:wrap; gap:.3rem; padding:.3rem; width: fit-content }
+.lg-tablist [aria-selected="true"] {
+  background: var(--lg-accent);
+  color: var(--lg-accent-ink);
+}
+.lg-tablist [role="tab"] { min-height: 44px; box-shadow: none }
+.lg-tabpanel { padding: .95rem .1rem 0 }
+.lg-field { display: grid; gap: .45rem; color: var(--lg-muted); font-weight: 550 }
+.lg-input {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--lg-stroke);
+  border-radius: 12px;
+  padding: .64rem .74rem;
+  background: rgb(0 16 11 / .42);
+  color: var(--lg-ink);
+  font: inherit;
+}
+.lg-input::placeholder { color: var(--lg-muted); opacity: 1 }
+.lg-check { display: flex; align-items: center; gap: .55rem; min-height: 44px; cursor: pointer }
+.lg-check input, .lg-range { accent-color: var(--lg-accent) }
+.lg-range { width: 100%; min-height: 44px; margin: 0 }
+.lg-switch input {
+  appearance: none;
+  width: 42px;
+  height: 24px;
+  flex: 0 0 42px;
+  border: 1px solid var(--lg-stroke);
+  border-radius: 999px;
+  margin: 0;
+  background: var(--lg-panel);
+}
+.lg-switch input::before {
+  content: "";
+  display: block;
+  width: 16px;
+  height: 16px;
+  margin: 3px;
+  border-radius: 50%;
+  background: var(--lg-ink);
+  transition: translate 160ms ease;
+}
+.lg-switch input:checked { background: var(--lg-accent) }
+.lg-switch input:checked::before { translate: 18px; background: var(--lg-accent-ink) }
+.lg-accordion { border-block-end: 1px solid var(--lg-stroke); padding-block: .2rem }
+.lg-accordion summary { min-height: 44px; padding-block: .6rem; cursor: pointer }
+.lg-accordion p { margin: .25rem 0 .9rem }
+.lg-dialog {
+  width: min(28rem, calc(100% - 2rem));
+  padding: 1.5rem;
+  max-height: 85dvh;
+}
+.lg-dialog::backdrop { background: rgb(0 10 8 / .7) }
+.lg-toast {
+  z-index: 5;
+  position: fixed;
+  inset-inline-end: 1rem;
+  inset-block-end: 1rem;
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  pointer-events: none;
+}
+.lg-toast > :not(:empty) { display: block; padding: .8rem 1rem; --lg-radius: 14px }
+.lg-tooltip { position: relative; display: inline-flex }
+.lg-tooltip [role="tooltip"] {
+  display: none;
+  position: absolute;
+  inset-block-end: calc(100% + .4rem);
+  inset-inline-start: 0;
+  z-index: 2;
+  width: max-content;
+  max-width: min(16rem, 75vw);
+  padding: .45rem .65rem;
+  --lg-radius: 8px;
+  font-size: .82rem;
+}
+.lg-tooltip:is(:hover, :focus-within):not([data-dismissed]) [role="tooltip"] { display: block }
+@media (prefers-reduced-motion: reduce) {
+  .lg-ui :where(.lg-button, .lg-switch input::before) { transition: none }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .lg-ui :where(.lg-surface, .lg-button:not([data-variant])) {
+    background: var(--lg-panel);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (forced-colors: active) {
+  .lg-ui :where(.lg-surface, .lg-button, .lg-input) { border-color: ButtonText }
+  .lg-ui :focus-visible { outline-color: Highlight }
+  .lg-ui [aria-selected="true"] { border-color: Highlight }
+  .lg-switch input { appearance: auto; width: auto; height: auto; flex-basis: auto }
+  .lg-switch input::before { display: none }
+}
